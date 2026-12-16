@@ -9,6 +9,7 @@
     body {
       font-family: sans-serif;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       height: 100vh;
@@ -21,6 +22,18 @@
       border-radius: 12px;
       text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 80%;
+      max-width: 320px;
+    }
+    button {
+      margin-top: 16px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2481cc;
+      color: white;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -28,6 +41,7 @@
   <div class="box">
     <h2 id="hello">سلام!</h2>
     <p id="user">در حال دریافت اطلاعات...</p>
+    <button id="btn">یه پیام بفرست</button>
   </div>
 
   <script>
@@ -43,6 +57,10 @@
       document.getElementById('user').textContent =
         'این صفحه رو از داخل تلگرام باز کن تا اسمت رو ببینم.';
     }
+
+    document.getElementById('btn').addEventListener('click', () => {
+      tg.showAlert(`سلام ${user ? user.first_name : 'دوست عزیز'}! دکمه کار کرد ✅`);
+    });
   </script>
 </body>
 </html>
